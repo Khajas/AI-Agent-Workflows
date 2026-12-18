@@ -4,10 +4,10 @@ from pathlib import Path
 import chromadb
 import tiktoken
 from agents import Agent, Runner, function_tool  # OpenAI Agents SDK
-from dotenv import load_dotenv
 
-# Load environment variables from .env file
-load_dotenv()
+from ollama_config import init_ollama_with_tracing
+# Initialize Ollama + OpenAI tracing
+init_ollama_with_tracing()
 
 # ------------------------------------------------------------------
 # 1. Load + chunk the script

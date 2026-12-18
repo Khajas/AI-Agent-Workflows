@@ -2,7 +2,6 @@ from openai import OpenAI
 import numpy as np
 from sklearn.decomposition import PCA
 import plotly.graph_objects as go
-from dotenv import load_dotenv
 import os
 
 # Load API key from .env file

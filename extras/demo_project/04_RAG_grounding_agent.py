@@ -1,10 +1,10 @@
 import asyncio
 
 from agents import Agent, Runner, function_tool
-from dotenv import load_dotenv
 
-# Load environment variables from .env file
-load_dotenv()
+from ollama_config import init_ollama_with_tracing
+# Initialize Ollama + OpenAI tracing
+init_ollama_with_tracing()
 
 # Simple in‑memory knowledge base
 _knowledge_db = [

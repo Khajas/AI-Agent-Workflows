@@ -1,10 +1,10 @@
 from agents import Agent, Runner, trace
-from dotenv import load_dotenv
 from pydantic import BaseModel, ConfigDict
 from typing_extensions import TypedDict
 
-# Load environment variables from .env file
-load_dotenv()
+from ollama_config import init_ollama_with_tracing
+# Initialize Ollama + OpenAI tracing
+init_ollama_with_tracing()
 
 # Agent Instructions
 instructions = """

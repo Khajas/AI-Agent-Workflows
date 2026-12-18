@@ -1,12 +1,12 @@
 from typing import List
 
 from agents import Agent, Runner
-from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
 from pydantic import BaseModel
 
-# Load environment variables from .env file
-load_dotenv()
+from ollama_config import init_ollama_with_tracing
+# Initialize Ollama + OpenAI tracing
+init_ollama_with_tracing()
 
 # Create an MCP server
 mcp = FastMCP("Research Tools")

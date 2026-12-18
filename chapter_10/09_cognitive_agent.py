@@ -19,7 +19,6 @@ from pydantic import BaseModel, Field
 from enum import Enum
 from agents import Agent, Runner
 from agents.mcp import MCPServerStdio
-from dotenv import load_dotenv
 
 load_dotenv()
 
