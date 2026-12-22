@@ -1,7 +1,7 @@
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 # Create an MCP server
-mcp = FastMCP("Research Tools")  
+mcp = MCPServer("Research Tools")
 
 
 @mcp.tool()  

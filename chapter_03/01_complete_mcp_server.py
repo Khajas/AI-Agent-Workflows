@@ -1,8 +1,8 @@
 # server.py
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 # Initialize an MCP server with a name
-mcp = FastMCP("DemoServer")
+mcp = MCPServer("DemoServer")
 
 
 def log(output: str, file_name: str = "server_output.log"):

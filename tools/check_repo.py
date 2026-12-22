@@ -400,7 +400,7 @@ def check_requirements(files, trees, report):
             if name == "mcp":
                 m = re.search(r"==\s*(\d+)", line)
                 if m and int(m.group(1)) >= 2:
-                    report.fail("B-04", rel(req), "mcp 2.x removed FastMCP; the listings need mcp<2")
+                    report.fail("B-04", rel(req), "mcp 2.x removed MCPServer; the listings need mcp<2")
     local = {p.stem for p in trees} | {p.name for p in ROOT.iterdir() if p.is_dir()}
     missing = defaultdict(set)
     for path, tree in trees.items():
@@ -547,7 +547,7 @@ def check_signatures(trees, report):
 
 
 def distinct_servers(trees):
-    """One entry per distinct npx/uvx package, plus every local FastMCP server file."""
+    """One entry per distinct npx/uvx package, plus every local MCPServer server file."""
     servers = {}
     for path, tree in trees.items():
         for line, call, command, args in mcp_launches(path, tree):
@@ -556,8 +556,8 @@ def distinct_servers(trees):
             spec = package_spec(command, args)
             if spec and spec not in servers:
                 servers[spec] = (command, list(args), f"{rel(path)}:{line}")
-    fastmcp = sorted(p for p, t in trees.items() if "FastMCP(" in read_text(p))
-    return servers, fastmcp
+    mcp = sorted(p for p, t in trees.items() if "MCPServer(" in read_text(p))
+    return servers, mcp
 
 
 def launch_args(command, args, scratch):
@@ -608,7 +608,7 @@ async def run_servers_async(cold):
     except ImportError:
         pass
 
-    servers, fastmcp = distinct_servers(trees)
+    servers, mcp = distinct_servers(trees)
     with tempfile.TemporaryDirectory(prefix="check_repo_") as tmp:
         scratch = Path(tmp)
         env = {"BRAVE_API_KEY": os.environ.get("BRAVE_API_KEY") or "check-repo-placeholder"}
@@ -623,10 +623,10 @@ async def run_servers_async(cold):
             if not ok:
                 report.fail("P-01", where, f"{spec} did not start: {detail.strip()}")
 
-        print("\nLocal FastMCP servers (mcp run):")
+        print("\nLocal MCPServer servers (mcp run):")
         mcp_cli = shutil.which("mcp", path=str(Path(sys.executable).parent)) or shutil.which("mcp") or "mcp"
         calls = {"chapter_03/06_mcp_time_travel_tracker.py": [("record_event", {"entry": "check_repo"}), ("load_journal", {})]}
-        for path in fastmcp:
+        for path in mcp:
             params = {"command": mcp_cli, "args": ["run", str(path)], "cwd": str(path.parent)}
             ok, detail = await start_server(rel(path), params, timeout=60, calls=calls.get(rel(path), ()))
             print(f"  {'ok  ' if ok else 'FAIL'} {rel(path):55s} {detail}")

@@ -60,7 +60,7 @@ Alternatively, you can manually install the dependencies using pip:
 pip install -r requirements.txt
 ```
 
-`requirements.txt` pins the exact versions the examples are tested with. Keep them as they are: `mcp` in particular must stay below 2.0, because version 2 removed the `FastMCP` class the chapter 3 and 4 servers are built on.
+`requirements.txt` pins the exact versions the examples are tested with. Keep them as they are: `mcp` in particular must stay below 2.0, because version 2 removed the `MCPServer` class the chapter 3 and 4 servers are built on.
 
 ### 5. Configure the Environment
 

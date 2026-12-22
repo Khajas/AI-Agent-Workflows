@@ -1,10 +1,10 @@
 import os
 
 from agents.mcp import MCPServerStdio
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 
-mcp = FastMCP("Sandbox Filesystem")
+mcp = MCPServer("Sandbox Filesystem")
 SANDBOX = os.path.dirname(os.path.abspath(__file__))
 
 @mcp.tool(name="list_directory",

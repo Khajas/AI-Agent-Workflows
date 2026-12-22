@@ -1,7 +1,7 @@
 from typing import List
 
 from agents import Agent, Runner
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from pydantic import BaseModel
 
 from ollama_config import init_ollama_with_tracing
@@ -9,7 +9,7 @@ from ollama_config import init_ollama_with_tracing
 init_ollama_with_tracing()
 
 # Create an MCP server
-mcp = FastMCP("Research Tools")
+mcp = MCPServer("Research Tools")
 
 # Agent Instructions
 instructions = """

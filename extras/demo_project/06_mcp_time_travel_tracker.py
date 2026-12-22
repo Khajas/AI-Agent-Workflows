@@ -1,6 +1,6 @@
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
-mcp = FastMCP("Time Travel Tracker")
+mcp = MCPServer("Time Travel Tracker")
 
 # In-memory journal state (list of entries)
 _journal = []

@@ -5,6 +5,10 @@ from pathlib import Path
 from agents import Agent, Runner
 from agents.mcp import MCPServerStdio, MCPServerStdioParams
 
+from ollama_config import init_ollama_with_tracing
+# Initialize Ollama + OpenAI tracing
+init_ollama_with_tracing()
+
 SCRIPT = Path(__file__).with_name("01_complete_mcp_server.py").resolve()
 
 
