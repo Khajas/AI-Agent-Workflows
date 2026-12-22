@@ -1,6 +1,9 @@
 import asyncio
 
 from agents import Agent, Runner, function_tool
+from ollama_config import init_ollama_with_tracing
+# Initialize Ollama + OpenAI tracing
+init_ollama_with_tracing()
 
 # In-memory journal state (list of entries)
 _journal = []

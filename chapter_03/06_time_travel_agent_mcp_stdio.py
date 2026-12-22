@@ -4,6 +4,9 @@ from pathlib import Path
 
 from agents import Agent, Runner
 from agents.mcp import MCPServerStdio, MCPServerStdioParams
+from ollama_config import init_ollama_with_tracing
+# Initialize Ollama + OpenAI tracing
+init_ollama_with_tracing()
 
 SCRIPT = Path(__file__).with_name("06_mcp_time_travel_tracker.py").resolve()
 

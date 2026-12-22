@@ -3,6 +3,9 @@ from pathlib import Path
 
 from agents import Agent, Runner
 from agents.mcp import MCPServerSse
+from ollama_config import init_ollama_with_tracing
+# Initialize Ollama + OpenAI tracing
+init_ollama_with_tracing()
 
 
 async def main():

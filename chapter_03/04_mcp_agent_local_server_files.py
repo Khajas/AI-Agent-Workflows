@@ -4,7 +4,9 @@ import sys
 
 from agents import Agent, Runner
 from agents.mcp import MCPServerStdio
-
+from ollama_config import init_ollama_with_tracing
+# Initialize Ollama + OpenAI tracing
+init_ollama_with_tracing()
 
 async def main():
     # Define path to your sample files
