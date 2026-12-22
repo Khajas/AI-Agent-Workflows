@@ -24,8 +24,9 @@ def get_greeting(name: str) -> str:
 @mcp.tool()
 def add(a: int, b: int) -> int:
     """Add two integers and return the sum"""
-    log(f"Adding {a} and {b}")
-    return a + b
+    result = a + b
+    log(f"Adding {a} and {b}, result: {result}")
+    return result
 
 
 # Define a prompt template: welcome(name)
